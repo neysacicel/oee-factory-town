@@ -1,5 +1,9 @@
 # 🏭 OEE Rescue: Factory Tycoon
 
+Nama Anggota:
+1.Neysa Cicel Aqila (2610312047)
+2. Amala Fianka Kayleen (2610312070)
+
 **Game Simulasi Diagnosis Efektivitas Mesin Berbasis Overall Equipment Effectiveness (Node.js)**
 
 Kamu adalah manajer pabrik. Tiap level berisi data satu shift mesin. Tebak OEE-nya, cari komponen yang paling bermasalah, lalu pilih **satu perbaikan** yang paling berdampak. Aplikasi menghitung OEE sebelum dan sesudah perbaikan, memberi skor, bintang, badge, dan leaderboard. Mentor AI memberi saran dan feedback.
