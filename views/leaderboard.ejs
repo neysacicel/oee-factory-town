@@ -1,0 +1,20 @@
+<h1>🏆 Leaderboard</h1>
+<div class="card">
+  <% if (papan.length === 0) { %>
+    <p class="muted">Belum ada pemain yang menyelesaikan level.</p>
+  <% } else { %>
+    <table class="tabel-hasil">
+      <tr><th>#</th><th>Nama</th><th>Rank</th><th>Level</th><th>Bintang</th><th>Total Skor</th></tr>
+      <% papan.forEach(function(p, i){ %>
+        <tr class="<%= i === 0 ? 'dipilih' : '' %>">
+          <td class="medali"><%= ['🥇','🥈','🥉'][i] || (i + 1) %></td>
+          <td><b><%= p.nama %></b><% p.badge.forEach(function(b){ %> <span title="<%= b.nama %>: <%= b.info %>"><%= b.ikon %></span><% }) %></td>
+          <td><%= p.rank %></td>
+          <td><%= p.levelSelesai %></td>
+          <td>⭐ <%= p.totalBintang %></td>
+          <td><b><%= p.totalSkor %></b></td>
+        </tr>
+      <% }) %>
+    </table>
+  <% } %>
+</div>

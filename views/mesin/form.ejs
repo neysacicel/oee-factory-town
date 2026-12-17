@@ -1,0 +1,14 @@
+<h1><%= judul %></h1>
+<% if (error) { %><div class="alert error"><%= error %></div><% } %>
+<form method="POST" action="<%= aksi %>" class="card form-grid">
+  <label>Nama mesin
+    <input type="text" name="nama" value="<%= mesin.nama %>" required>
+  </label>
+  <label>Tipe mesin
+    <select name="tipe">
+      <option value="CNC" <%= mesin.tipe === 'CNC' ? 'selected' : '' %>>CNC (setup dihitung sebagai henti)</option>
+      <option value="Packing" <%= mesin.tipe === 'Packing' ? 'selected' : '' %>>Packing (berhenti kecil menurunkan kecepatan)</option>
+    </select>
+  </label>
+  <div><button class="btn" type="submit">Simpan</button> <a class="btn secondary" href="/mesin">Batal</a></div>
+</form>

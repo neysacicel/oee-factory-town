@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OEE Rescue: Factory Tycoon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">🏭 OEE Rescue: Factory Tycoon</a>
+    <nav>
+      <a href="/klasik">🎮 Level</a>
+      <a href="/">🏙️ Factory Town</a>
+      <a href="/leaderboard">🏆 Leaderboard</a>
+      <a href="/mesin">🛠️ Mesin</a>
+      <a href="/shift">📋 Shift</a>
+    </nav>
+    <div class="user">
+      <% if (locals.pemain) { %>
+        <span>👷 <%= pemain.nama %></span>
+        <form method="POST" action="/keluar" class="inline"><button class="link" type="submit">Keluar</button></form>
+      <% } %>
+    </div>
+  </header>
+
+  <main class="container">
+    <% if (locals.pesan) { %><div class="alert"><%= pesan %></div><% } %>
+    <%- body %>
+  </main>
+
+  <footer>OEE Rescue: Factory Tycoon · Tugas Besar Logika Pemrograman · Node.js + Express + EJS + Sequelize</footer>
+</body>
+</html>

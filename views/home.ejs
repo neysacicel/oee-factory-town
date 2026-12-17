@@ -1,0 +1,46 @@
+<% if (!locals.pemain) { %>
+  <section class="factory-welcome">
+    <div class="welcome-copy">
+      <div class="eyebrow"><span class="status-led"></span> INDUSTRIAL MANAGEMENT SIMULATOR</div>
+      <h1>OEE RESCUE<br><span>FACTORY TYCOON</span></h1>
+      <p>Ambil alih kendali pabrikmu. Periksa mesin, temukan penyebab turunnya produktivitas, hitung OEE, dan tentukan strategi perbaikan terbaik.</p>
+      <form method="POST" action="/mulai" class="manager-form">
+        <label for="manager-name">NAMA MANAJER PABRIK</label>
+        <div class="manager-form-row"><input id="manager-name" type="text" name="nama" placeholder="Masukkan nama kamu..." maxlength="30" required><button class="btn" type="submit">MULAI GAME <span>→</span></button></div>
+      </form>
+      <div class="welcome-points"><span>⚙ 3 OEE METRICS</span><span>▣ FACTORY LEVELS</span><span>↗ MACHINE UPGRADES</span></div>
+    </div>
+    <%- include('partials/factory') %>
+  </section>
+  <div class="section-heading"><div><small>YOUR MISSION</small><h2>JALANKAN PABRIK DENGAN LEBIH BAIK</h2></div><span>3 LANGKAH MENUJU PRODUKTIVITAS TINGGI</span></div>
+  <div class="mission-grid">
+    <article class="mission-card"><div class="mission-number">01 <b>⌕</b></div><h3>INSPEKSI MESIN</h3><p>Periksa waktu produksi, downtime, output, kecepatan mesin, dan jumlah produk cacat.</p><small>IDENTIFY THE PROBLEM</small></article>
+    <article class="mission-card"><div class="mission-number">02 <b>∑</b></div><h3>HITUNG OEE</h3><p>Hitung Availability, Performance, dan Quality untuk mengetahui efektivitas mesin.</p><small>MEASURE PERFORMANCE</small></article>
+    <article class="mission-card"><div class="mission-number">03 <b>↗</b></div><h3>PERBAIKI & KEMBANGKAN</h3><p>Pilih strategi perbaikan yang tepat, tingkatkan skor, dan buka level berikutnya.</p><small>IMPROVE THE FACTORY</small></article>
+  </div>
+  <div class="formula-strip"><span>OEE FORMULA</span><b>AVAILABILITY</b><i>×</i><b>PERFORMANCE</b><i>×</i><b>QUALITY</b><strong>= OEE</strong></div>
+<% } else { %>
+  <section class="stats">
+    <div class="stat s1"><span>🎖️ Rank</span><b><%= ringkas.rank %></b></div>
+    <div class="stat s2"><span>💎 Total Skor</span><b><%= ringkas.totalSkor %></b></div>
+    <div class="stat s3"><span>⭐ Bintang</span><b><%= ringkas.totalBintang %></b></div>
+    <div class="stat s4"><span>🏁 Level Selesai</span><b><%= ringkas.levelSelesai %> / <%= shifts.length %></b></div>
+  </section>
+  <div class="xp"><div class="xp-isi" style="width: <%= shifts.length ? Math.round(ringkas.levelSelesai / shifts.length * 100) : 0 %>%"></div></div>
+  <div class="xp-label">Progres permainan</div>
+  <%- include('partials/factory') %>
+  <% if (ringkas.badge.length) { %><div class="badges"><% ringkas.badge.forEach(function(b){ %><span class="badge" title="<%= b.info %>"><%= b.ikon %> <%= b.nama %></span><% }) %></div><% } %>
+  <div class="section-heading"><div><small>PRODUCTION ZONE</small><h2>PILIH MISI PABRIK</h2></div><span>SELESAIKAN LEVEL UNTUK MEMBUKA AREA BARU</span></div>
+  <div class="grid">
+    <% shifts.forEach(function(s){ var st = status[s.id]; %>
+      <div class="card level c<%= s.level % 4 %> <%= st.terbuka ? '' : 'terkunci' %>">
+        <div class="level-badge"><%= s.level %></div><h3><%= s.mesin.nama %></h3>
+        <span class="chip"><%= s.mesin.tipe === 'CNC' ? '🔩' : '📦' %> <%= s.mesin.tipe %></span>
+        <p><%= s.deskripsi %></p><div class="bintang"><% for (var i = 1; i <= 3; i++) { %><%= i <= st.bintang ? '⭐' : '☆' %><% } %><% if (st.dimainkan) { %> · skor <%= st.skor %><% } %></div>
+        <% if (st.terbuka) { %><a class="btn" href="/level/<%= s.id %>"><%= st.dimainkan ? '🔁 Main lagi' : '▶️ Mulai' %></a><% } else { %><span class="muted">🔒 Selesaikan level sebelumnya</span><% } %>
+      </div>
+    <% }) %>
+  </div>
+  <div class="row"><div class="card half"><h3>🏆 Leaderboard Teratas</h3><% if (papan.length === 0) { %><p class="muted">Belum ada skor. Jadilah yang pertama!</p><% } else { %><ol><% papan.forEach(function(p){ %><li><b><%= p.nama %></b> · <%= p.totalSkor %> poin (<%= p.rank %>)</li><% }) %></ol><% } %><a href="/leaderboard">Lihat semua</a></div>
+  <div class="card half"><h3>📁 Ekspor Hasilmu</h3><p>Simpan riwayat permainan ke file.</p><a class="btn small" href="/export/csv">Unduh CSV</a> <a class="btn small secondary" href="/export/json">Unduh JSON</a></div></div>
+<% } %>

@@ -1,0 +1,21 @@
+<h1>Kelola Mesin</h1>
+<a class="btn" href="/mesin/baru">+ Tambah Mesin</a>
+<div class="card">
+  <table class="tabel-hasil">
+    <tr><th>ID</th><th>Nama</th><th>Tipe</th><th>Jumlah Shift</th><th>Aksi</th></tr>
+    <% mesin.forEach(function(m){ %>
+      <tr>
+        <td><%= m.id %></td>
+        <td><%= m.nama %></td>
+        <td><%= m.tipe %></td>
+        <td><%= m.shifts.length %></td>
+        <td>
+          <a class="btn small" href="/mesin/<%= m.id %>/ubah">Ubah</a>
+          <form method="POST" action="/mesin/<%= m.id %>/hapus" class="inline" onsubmit="return confirm('Hapus mesin ini beserta semua shift-nya?')">
+            <button class="btn small danger" type="submit">Hapus</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</div>

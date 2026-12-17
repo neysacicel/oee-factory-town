@@ -1,0 +1,28 @@
+<h1>Kelola Shift (Data Level)</h1>
+<a class="btn" href="/shift/baru">+ Tambah Shift</a>
+<form method="POST" action="/muat-level" class="inline" onsubmit="return confirm('Reset semua level ke data bawaan (data/levels.json)?')">
+  <button class="btn secondary" type="submit">Muat ulang dari data/levels.json</button>
+</form>
+<div class="card scroll">
+  <table class="tabel-hasil">
+    <tr><th>Level</th><th>Mesin</th><th>Tersedia</th><th>Downtime</th><th>Henti lain</th><th>Output</th><th>Siklus</th><th>Bagus</th><th>Aksi</th></tr>
+    <% shifts.forEach(function(s){ %>
+      <tr>
+        <td><%= s.level %></td>
+        <td><%= s.mesin ? s.mesin.nama : '-' %></td>
+        <td><%= s.waktuTersedia %></td>
+        <td><%= s.downtime %></td>
+        <td><%= s.hentiLain %></td>
+        <td><%= s.outputTotal %></td>
+        <td><%= s.waktuSiklusIdeal %></td>
+        <td><%= s.produkBagus %></td>
+        <td>
+          <a class="btn small" href="/shift/<%= s.id %>/ubah">Ubah</a>
+          <form method="POST" action="/shift/<%= s.id %>/hapus" class="inline" onsubmit="return confirm('Hapus shift ini?')">
+            <button class="btn small danger" type="submit">Hapus</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</div>

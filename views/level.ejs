@@ -1,0 +1,35 @@
+<a href="/">← Kembali</a>
+<h1>🎯 Level <%= shift.level %>: <%= shift.mesin.nama %></h1>
+<p class="muted"><%= shift.deskripsi %></p>
+
+<div class="card">
+  <h3>📋 Data Satu Shift <span class="chip"><%= shift.mesin.tipe === 'CNC' ? '🔩' : '📦' %> <%= shift.mesin.tipe %></span></h3>
+  <table>
+    <tr><td>⏱️ Waktu tersedia</td><td><b><%= shift.waktuTersedia %></b> menit</td></tr>
+    <tr><td>🛑 Downtime (breakdown)</td><td><b><%= shift.downtime %></b> menit</td></tr>
+    <tr><td>⏸️ <%= mesinObj.labelHentiLain() %></td><td><b><%= shift.hentiLain %></b> menit</td></tr>
+    <tr><td>📦 Output total</td><td><b><%= shift.outputTotal %></b> unit</td></tr>
+    <tr><td>⚡ Waktu siklus ideal</td><td><b><%= shift.waktuSiklusIdeal %></b> menit/unit</td></tr>
+    <tr><td>✅ Produk bagus</td><td><b><%= shift.produkBagus %></b> unit</td></tr>
+  </table>
+  <p class="hint">💡 <%= mesinObj.penjelasanKerugian() %></p>
+</div>
+
+<form method="POST" action="/level/<%= shift.id %>">
+  <div class="card">
+    <h3>1️⃣ Tebak OEE mesin ini (%)</h3>
+    <input type="number" name="tebakan" step="0.1" min="0" max="100" placeholder="contoh: 72.5" required>
+    <p class="hint">Hitung dulu: Availability × Performance × Quality. Makin dekat tebakanmu, makin tinggi skornya.</p>
+  </div>
+
+  <div class="card">
+    <h3>2️⃣ Pilih SATU perbaikan</h3>
+    <% perbaikan.forEach(function(p){ %>
+      <label class="pilihan">
+        <input type="radio" name="perbaikan" value="<%= p.kunci %>" required>
+        <span><b><%= p.kunci === 'downtime' ? '🛠️' : (p.kunci === 'kecepatan' ? '⚡' : '🎯') %> <%= p.nama %></b><br><small><%= p.deskripsi %></small></span>
+      </label>
+    <% }) %>
+  </div>
+  <button class="btn big" type="submit">🔧 Terapkan Perbaikan!</button>
+</form>

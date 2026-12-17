@@ -1,0 +1,21 @@
+<h1><%= judul %></h1>
+<% if (error) { %><div class="alert error"><%= error %></div><% } %>
+<form method="POST" action="<%= aksi %>" class="card form-grid">
+  <label>Nomor level <input type="number" name="level" value="<%= shift.level %>" required></label>
+  <label>Judul <input type="text" name="judul" value="<%= shift.judul %>" required></label>
+  <label>Deskripsi <textarea name="deskripsi" rows="2"><%= shift.deskripsi %></textarea></label>
+  <label>Mesin
+    <select name="mesinId" required>
+      <% daftarMesin.forEach(function(m){ %>
+        <option value="<%= m.id %>" <%= Number(shift.mesinId) === m.id ? 'selected' : '' %>><%= m.nama %> (<%= m.tipe %>)</option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Waktu tersedia (menit) <input type="number" step="any" name="waktuTersedia" value="<%= shift.waktuTersedia %>" required></label>
+  <label>Downtime / breakdown (menit) <input type="number" step="any" name="downtime" value="<%= shift.downtime %>" required></label>
+  <label>Setup (CNC) atau berhenti kecil (Packing), menit <input type="number" step="any" name="hentiLain" value="<%= shift.hentiLain %>" required></label>
+  <label>Output total (unit) <input type="number" step="any" name="outputTotal" value="<%= shift.outputTotal %>" required></label>
+  <label>Waktu siklus ideal (menit/unit) <input type="number" step="any" name="waktuSiklusIdeal" value="<%= shift.waktuSiklusIdeal %>" required></label>
+  <label>Produk bagus (unit) <input type="number" step="any" name="produkBagus" value="<%= shift.produkBagus %>" required></label>
+  <div><button class="btn" type="submit">Simpan</button> <a class="btn secondary" href="/shift">Batal</a></div>
+</form>

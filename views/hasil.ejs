@@ -1,0 +1,92 @@
+<a href="/">← Kembali ke daftar level</a>
+<h1>🎉 Hasil Level <%= shift.level %> · <%= shift.mesin.nama %></h1>
+
+<div class="card center">
+  <div class="bintang besar">
+    <% for (var i = 1; i <= 3; i++) { %><span class="star" style="animation-delay: <%= i * 0.25 %>s"><%= i <= percobaan.bintang ? '⭐' : '☆' %></span><% } %>
+  </div>
+  <h2>Skor: <%= percobaan.skor %></h2>
+  <p>
+    🎯 Akurasi tebakan: <b><%= skor.skorTebakan %></b> (30%) ·
+    🔧 Efisiensi perbaikan: <b><%= skor.efisiensi %></b> (70%)
+  </p>
+  <% if (pilihanKunci === terbaikKunci) { %>
+    <p class="benar">✅ Tepat! Kamu memilih perbaikan paling berdampak.</p>
+  <% } else { %>
+    <p class="salah">❌ Ada perbaikan yang lebih berdampak. Lihat tabel di bawah.</p>
+  <% } %>
+</div>
+
+<div class="row">
+  <div class="card half">
+    <h3>📊 Komponen OEE (sebelum)</h3>
+    <% [['Availability', sebelum.availability, 'b-pink'], ['Performance', sebelum.performance, 'b-blue'], ['Quality', sebelum.quality, 'b-lemon']].forEach(function(k){ %>
+      <div class="bar-label"><span><%= k[0] %></span><b><%= k[1] %>%</b></div>
+      <div class="bar"><div class="<%= k[2] %>" style="width: <%= k[1] %>%"></div></div>
+    <% }) %>
+    <p><b>OEE = <%= sebelum.oee %>%</b> (<%= statusOEE %>)</p>
+    <p>Tebakanmu: <b><%= percobaan.tebakanOEE %>%</b> · selisih <%= Math.abs(percobaan.tebakanOEE - sebelum.oee).toFixed(2) %> poin</p>
+  </div>
+  <div class="card half">
+    <h3>📈 Sebelum vs sesudah</h3>
+    <canvas id="grafik" height="220"></canvas>
+  </div>
+</div>
+
+<div class="card">
+  <h3>🧪 Simulasi ketiga perbaikan</h3>
+  <table class="tabel-hasil">
+    <tr><th>Perbaikan</th><th>OEE sesudah</th><th>Dampak</th><th></th></tr>
+    <% simulasi.forEach(function(s){ %>
+      <tr class="<%= s.kunci === pilihanKunci ? 'dipilih' : '' %>">
+        <td><%= s.nama %></td>
+        <td><%= s.oeeSesudah %>%</td>
+        <td>+<%= s.dampak %> poin</td>
+        <td>
+          <% if (s.kunci === terbaikKunci) { %>🏆 terbaik<% } %>
+          <% if (s.kunci === pilihanKunci) { %> 👈 pilihanmu<% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+  <p class="hint">Setelah perbaikan pilihanmu: OEE naik dari <b><%= sebelum.oee %>%</b> menjadi <b><%= sesudah.oee %>%</b>.</p>
+</div>
+
+<div class="card">
+  <h3>🤖 Mentor AI</h3>
+  <% if (mentor) { %>
+    <p class="muted">Sumber: <%= mentor.sumber %></p>
+    <% if (mentor.catatan) { %><p class="hint"><%= mentor.catatan %></p><% } %>
+    <div class="mentor"><%= mentor.teks %></div>
+  <% } else { %>
+    <p>Minta analisis dan saran dari mentor.</p>
+    <form method="POST" action="/hasil/<%= percobaan.id %>/mentor">
+      <button class="btn" type="submit">✨ Analisis dengan AI</button>
+    </form>
+  <% } %>
+</div>
+
+<div class="aksi">
+  <a class="btn" href="/level/<%= shift.id %>">🔁 Coba lagi</a>
+  <a class="btn secondary" href="/">🗺️ Pilih level lain</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  (function () {
+    if (typeof Chart === 'undefined') return;
+    var sebelum = <%- JSON.stringify(sebelum) %>;
+    var sesudah = <%- JSON.stringify(sesudah) %>;
+    new Chart(document.getElementById('grafik'), {
+      type: 'bar',
+      data: {
+        labels: ['Availability', 'Performance', 'Quality', 'OEE'],
+        datasets: [
+          { label: 'Sebelum', data: [sebelum.availability, sebelum.performance, sebelum.quality, sebelum.oee], backgroundColor: '#93ABD9', borderColor: '#3A1F4D', borderWidth: 2, borderRadius: 8 },
+          { label: 'Sesudah', data: [sesudah.availability, sesudah.performance, sesudah.quality, sesudah.oee], backgroundColor: '#F2619C', borderColor: '#3A1F4D', borderWidth: 2, borderRadius: 8 }
+        ]
+      },
+      options: { scales: { y: { beginAtZero: true, max: 100 } } }
+    });
+  })();
+</script>
