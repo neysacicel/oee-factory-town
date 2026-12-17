@@ -1,8 +1,8 @@
 # 🏭 OEE Rescue: Factory Tycoon
 
 Nama Anggota:
-1.Neysa Cicel Aqila (2610312047)
-2. Amala Fianka Kayleen (2610312070)
+Neysa Cicel Aqila (2610312047),
+Amala Fianka Kayleen (2610312070)
 
 **Game Simulasi Diagnosis Efektivitas Mesin Berbasis Overall Equipment Effectiveness (Node.js)**
 
